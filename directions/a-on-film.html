@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gerrard Farming: On Film (concept)</title>
+<!-- shortcut: fonts load from Google, so they need the internet. Self-host them before anything goes live. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Direction A, On Film: the farm as a cinema screen. One dark theme, one gold accent, square corners throughout. */
+:root{--bg:#0e1210;--panel:#171d19;--ink:#ecebe4;--mute:#a3aea6;--gold:#e9b63c;--line:#2a332d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,video:focus-visible,.strip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.title{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:.005em;margin:0;text-wrap:balance}
+h2.title{font-size:clamp(2.6rem,6.5vw,5.5rem)}
+.kicker{font-stretch:110%;font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;font-weight:700;font-stretch:105%;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--gold);transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:#16130a}
+.btn-gold:hover{background:#f4cb62;border-color:#f4cb62}
+.btn-line{border-color:var(--ink);background:rgb(14 18 16 / .45)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.draft{background:#000;color:var(--mute);font-size:.82rem;text-align:center;padding:.45rem 1rem}
+.draft a{color:var(--ink)}
+
+/* Opening screen: the wide maize film fills the screen, the words sit in the bottom corner like a title card */
+.hero{position:relative;min-height:min(calc(100dvh - 34px),980px);display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:#000 url(../media/maize-harvest-wide-poster.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 11 9 / .7) 0,rgb(8 11 9 / .05) 22%,rgb(8 11 9 / .1) 45%,rgb(8 11 9 / .88) 100%)}
+.hero .wrap{width:100%}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-block:1.2rem}
+.brand{font-stretch:120%;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-size:.95rem}
+.top nav{display:flex;gap:clamp(.9rem,2.4vw,2rem);font-weight:600;font-size:.92rem;letter-spacing:.04em}
+.top nav a{text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--gold)}
+.card{position:relative;z-index:1;align-self:end;padding-block:0 clamp(2rem,6vh,4.5rem)}
+.card h1{font-size:clamp(3.4rem,10.5vw,10rem)}
+.card p{max-width:34ch;font-size:clamp(1.05rem,1.6vw,1.3rem);margin:1.1rem 0 1.6rem;color:#dcdcd2}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+
+section{padding-block:clamp(3.5rem,8vw,7rem)}
+
+/* The films: one sideways strip, every film the same height, flick or scroll along it */
+.strip{--edge:max(clamp(18px,4vw,48px),calc((100vw - 1320px)/2 + 48px));display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);padding:2rem var(--edge) 1.5rem;scrollbar-color:var(--gold) var(--panel)}
+.film{flex:none;scroll-snap-align:start;margin:0}
+.film video{height:clamp(240px,42vw,470px);width:auto;background:#000}
+.film figcaption{margin-top:.8rem;max-width:26rem}
+.film b{display:block;font-stretch:62%;font-weight:800;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.film span{color:var(--mute);font-size:.95rem}
+
+/* The cast: one big picture and two smaller ones, words underneath, never on top */
+.cast{display:grid;gap:2.2rem 1.4rem;margin-top:2.4rem}
+.cast figure{margin:0}
+.cast img{width:100%;object-fit:cover;aspect-ratio:4/3}
+.cast figcaption{margin-top:.9rem}
+.cast b{display:block;font-stretch:62%;font-weight:800;font-size:2.1rem;text-transform:uppercase;line-height:1}
+.cast p{margin:.3rem 0 0;color:var(--mute);max-width:44ch}
+@media(min-width:860px){
+  .cast{grid-template-columns:7fr 5fr;grid-template-rows:auto auto}
+  .cast .lead{grid-row:span 2;display:flex;flex-direction:column}
+  .cast .lead img{aspect-ratio:auto;flex:1 1 0;min-height:0;height:0}
+}
+
+/* One line of theirs over a harvest picture */
+.quote{position:relative;padding-block:clamp(5rem,14vw,11rem);background:#000 url(../media/ig/combine-stormy-sky.jpg) center 62%/cover}
+.quote::before{content:"";position:absolute;inset:0;background:rgb(8 11 9 / .62)}
+.quote blockquote{position:relative;margin:0}
+.quote p{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.95;font-size:clamp(2.2rem,6vw,5rem);margin:0;max-width:24ch;text-wrap:balance}
+.quote footer{margin-top:1.2rem;color:#d5d5cb;font-size:.95rem}
+
+.moo{display:grid;gap:2rem;align-items:center}
+/* MOO BAR brand: black and milk only, until the family pick a colour */
+#moo{background:#111;color:#faf5e8}
+#moo .btn{background:#faf5e8;border-color:#faf5e8;color:#111}
+#moo .btn:hover{background:#fff;border-color:#fff}
+.moo img.logo{width:clamp(200px,24vw,310px);margin-bottom:1.8rem}
+.moo p{color:var(--mute);max-width:40ch;margin:1rem 0 1.5rem}
+@media(min-width:860px){.moo{grid-template-columns:1.25fr 1fr;gap:4rem}}
+
+footer.end{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--mute);font-size:.95rem}
+footer.end .wrap{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
+footer.end a{color:var(--ink)}
+
+@media(max-width:640px){
+  .top{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .top nav{flex-wrap:wrap;gap:.4rem 1.1rem}
+}
+/* Pictures ease up into place as they scroll into view. Skipped where the browser cannot do it or the visitor asked for less motion. */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .cast figure,.moo>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    @keyframes rise{from{opacity:.25;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+}
+</style>
+</head>
+<body>
+<div class="draft">Concept design by Pete Owen Design. Not the live Gerrard Farming website. <a href="c-hq-diary.html">See the other version: The HQ Diary</a></div>
+
+<header class="hero">
+  <video autoplay muted loop playsinline poster="../media/maize-harvest-wide-poster.jpg" aria-label="Drone film of the maize harvest: a forager and trailers working round a field with a small wood in it.">
+    <source src="../media/maize-harvest-wide.mp4" type="video/mp4">
+  </video>
+  <div class="wrap top">
+    <a class="brand" href="#">Gerrard Farming</a>
+    <nav aria-label="Main">
+      <a href="#films">The year</a>
+      <a href="#cast">The herds</a>
+      <a href="#moo">MOO BAR</a>
+      <a href="#find">Find us</a>
+    </nav>
+  </div>
+  <div class="wrap card">
+    <h1 class="title">Milk, beef<br>and cereals.</h1>
+    <p>A family-run farm in Antrobus, Cheshire, with pedigree Holsteins and pedigree British Blues.</p>
+    <div class="acts">
+      <a class="btn btn-gold" href="#films">Watch the year</a>
+      <a class="btn btn-line" href="#cast">Meet the herds</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="films">
+  <div class="wrap">
+    <p class="kicker">Now showing</p>
+    <h2 class="title">The farming year, on film.</h2>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Four farm films. Scroll sideways for more.">
+    <figure class="film">
+      <video controls preload="none" playsinline poster="../media/first-cut-silage-poster.jpg" width="832" height="464" aria-label="Film of first-cut grass silage from mowing to the clamp.">
+        <source src="../media/first-cut-silage.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>First cut</b><span>May. The most important cut of grass we take, start to finish. Five minutes.</span></figcaption>
+    </figure>
+    <figure class="film">
+      <video controls muted loop preload="none" playsinline poster="../media/straw-baling-poster.jpg" width="848" height="480" aria-label="Drone film of straw baling in low evening sun.">
+        <source src="../media/straw-baling.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Straw</b><span>Summer. Big square bales in the evening sun.</span></figcaption>
+    </figure>
+    <figure class="film">
+      <video controls muted loop preload="none" playsinline poster="../media/maize-harvest-follow-poster.jpg" width="480" height="848" aria-label="Low drone film following the forager as it fills a trailer in the maize.">
+        <source src="../media/maize-harvest-follow.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Maize</b><span>September. Riding along with the forager.</span></figcaption>
+    </figure>
+    <figure class="film">
+      <video controls muted loop preload="none" playsinline poster="../media/maize-harvest-above-poster.jpg" width="848" height="480" aria-label="Drone film looking straight down on a maize field as it is cut.">
+        <source src="../media/maize-harvest-above.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>From above</b><span>September. A whole field, cut row by row.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cast" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="title">Meet the cast.</h2>
+    <div class="cast">
+      <figure class="lead">
+        <img src="../media/ig/cows-on-the-road.jpg" width="1080" height="1080" alt="A long line of black and white cows walking up a country lane past a brick barn." loading="lazy">
+        <figcaption><b>The girls</b><p>Our pedigree Holsteins, milked in a 20:20 parlour morning and evening. In summer they walk down the road to pasture.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="../media/ig/blue-bull-at-show.jpg" width="886" height="810" alt="A black and white British Blue being stood up in a grass show ring by a handler in a white coat." loading="lazy">
+        <figcaption><b>The Blues</b><p>The Antrobus herd of pedigree British Blues, regulars at the Royal Cheshire County Show.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="../media/ig/by-the-tractor.jpg" width="1080" height="810" alt="Two men in blue farm polo shirts leaning on the front of a red tractor in the evening sun." loading="lazy">
+        <figcaption><b>The team</b><p>Family-run, with a dedicated and valued team. Grandad still drives the combine.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>
+      <p>“Yesterday marked the last day of harvest at HQ.”</p>
+      <footer>Gerrard Farming on Instagram, October 2026</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section id="moo">
+  <div class="wrap moo">
+    <img src="../media/moo-bar/bottles.jpg" width="1600" height="1083" alt="Design mock-up of three glass milk bottles with the MOO BAR logo, standing in straw against a dark background." loading="lazy">
+    <div>
+      <img class="logo" src="../media/moo-bar-logo-milk.png" width="800" height="682" alt="MOO BAR Antrobus">
+      <h2 class="title">Coming soon.</h2>
+      <p>A self-serve milk bar at HQ, with milk from our own girls. The picture is a design mock-up.</p>
+      <a class="btn btn-gold" href="../moo-bar.html">See MOO BAR</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="find">
+  <div class="wrap">
+    <span>Gerrard Farming, Morris Farm, Knutsford Road, Antrobus, Northwich CW9 6NH</span>
+    <span><a href="https://www.instagram.com/gerrardfarming">Instagram</a> and <a href="https://www.tiktok.com/@gerrardfarming">TikTok</a>: @gerrardfarming</span>
+    <span>Concept design by Pete Owen Design. Not the live Gerrard Farming website.</span>
+  </div>
+</footer>
+
+<script>
+// Visitors who asked their device for less motion get the still picture and a play button.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const v = document.querySelector('.hero video');
+  v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+}
+</script>
+</body>
+</html>
